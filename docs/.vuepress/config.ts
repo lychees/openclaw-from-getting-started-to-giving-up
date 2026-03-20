@@ -1,26 +1,51 @@
 import { defaultTheme } from '@vuepress/theme-default'
+import { viteBundler } from '@vuepress/bundler-vite'
 import { defineUserConfig } from 'vuepress'
 
 export default defineUserConfig({
-  lang: 'zh-CN',
-  title: 'OpenClaw 完全指南',
-  description: '从入门到放弃 - 个人 AI 助手的历史、架构与实战',
   
+  bundler: viteBundler({
+    viteOptions: {},
+    vuePluginOptions: {},
+  }),
+
+  /**
+   * Ref：https://v1.vuepress.vuejs.org/config/#title
+   */
+  title: 'OpenClaw 完全指南',
+  /**
+   * Ref：https://v1.vuepress.vuejs.org/config/#description
+   */
+  description: '从入门到放弃 - 个人 AI 助手的历史、架构与实战',
+
+  /**
+   * Extra tags to be injected to the page HTML `<head>`
+   *
+   * ref：https://v1.vuepress.vuejs.org/config/#head
+   */
   head: [
-    ['link', { rel: 'icon', href: '/favicon.ico' }],
-    ['meta', { name: 'theme-color', content: '#2D5A7B' }],
+    ['meta', { name: 'theme-color', content: '#3eaf7c' }],
+    ['meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }],
+    ['meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black' }]
   ],
 
+  /**
+   * Theme configuration, here is the default theme configuration for VuePress.
+   *
+   * ref：https://v1.vuepress.vuejs.org/theme/default-theme-config.html
+   */
   theme: defaultTheme({
-    logo: '/logo.png',
-    
+    repo: '',
+    editLink: false,
+    docsDir: '',
+    editLinkText: '',
+    lastUpdated: false,
     navbar: [
       { text: '首页', link: '/' },
       { text: '指南', link: '/guide/' },
       { text: '参考', link: '/reference/' },
       { text: 'GitHub', link: 'https://github.com/openclaw/openclaw' },
     ],
-
     sidebar: {
       '/guide/': [
         {
@@ -83,8 +108,9 @@ export default defineUserConfig({
         },
       ],
     },
+  }),
 
-    editLink: true,
+  editLink: true,
     editLinkText: '在 GitHub 上编辑此页',
     
     lastUpdated: true,
@@ -96,7 +122,11 @@ export default defineUserConfig({
     docsRepo: 'https://github.com/lychees/openclaw-from-getting-started-to-giving-up',
     docsBranch: 'main',
     docsDir: 'docs',
-  }),
-
-  bundler: '@vuepress/vite',
+  /**
+   * Apply plugins，ref：https://v1.vuepress.vuejs.org/zh/plugin/
+   */
+  plugins: [
+    '@vuepress/plugin-back-to-top',
+    '@vuepress/plugin-medium-zoom',
+  ]
 })
